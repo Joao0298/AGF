@@ -1,0 +1,65 @@
+name: AGF CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  frontend:
+    name: Frontend quality
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: Aplicativo de Gestão financeira
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+          cache-dependency-path: Aplicativo de Gestão financeira/package-lock.json
+      - name: Install dependencies
+        run: npm ci
+      - name: Lint
+        run: npm run lint
+      - name: Type check
+        run: npx tsc --noEmit
+      - name: Unit tests
+        run: npm test -- --run
+      - name: Production build
+        run: npm run build
+
+  backend:
+    name: Backend quality and migrations
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: Aplicativo de Gestão financeira/backend
+    env:
+      APP_ENV: testing
+      ENABLE_DEMO_ACCOUNT: "false"
+      DATABASE_URL: sqlite:///./ci.db
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+          cache: pip
+          cache-dependency-path: Aplicativo de Gestão financeira/backend/requirements.txt
+      - name: Install dependencies
+        run: python -m pip install -r requirements.txt
+      - name: Apply migrations
+        run: python -m alembic upgrade head
+      - name: Verify migration model
+        run: python -m alembic check
+      - name: Backend tests
+        run: python -m pytest -q
