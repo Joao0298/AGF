@@ -51,9 +51,9 @@ const AlertManager = () => {
               break;
             case 'info':
               Icon = InformationCircleIcon;
-              bgColor = 'bg-blue-50';
-              textColor = 'text-blue-800';
-              iconColor = 'text-blue-400';
+              bgColor = 'bg-primary-50';
+              textColor = 'text-primary-800';
+              iconColor = 'text-primary-400';
               break;
             case 'warning':
               Icon = ExclamationTriangleIcon;
@@ -89,7 +89,7 @@ const AlertManager = () => {
                 <div className="ml-4 flex-shrink-0 flex">
                   <button
                     type="button"
-                    className={`bg-transparent rounded-md inline-flex ${textColor} hover:text-gray-500 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-blue-500`}
+                    className={`bg-transparent rounded-md inline-flex ${textColor} hover:text-gray-500 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-primary-500`}
                     onClick={() => handleClose(alert.id)}
                   >
                     <span className="sr-only">Fechar</span>

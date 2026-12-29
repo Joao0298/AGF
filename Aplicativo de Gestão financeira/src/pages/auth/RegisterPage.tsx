@@ -46,7 +46,7 @@ const RegisterPage = () => {
       <h2 className="text-2xl font-bold text-gray-900">Criar conta</h2>
       <p className="mt-2 text-sm text-gray-600">
         Já tem uma conta?&nbsp;
-        <Link to="/login" className="font-medium text-blue-600 hover:text-blue-500" onClick={() => dispatch(resetError())}>
+        <Link to="/login" className="font-medium text-primary-600 hover:text-primary-500" onClick={() => dispatch(resetError())}>
           Faça login
         </Link>
       </p>
@@ -100,7 +100,7 @@ const RegisterPage = () => {
               maxLength={255}
               value={companyName}
               onChange={(e) => setCompanyName(e.target.value)}
-              className="block w-full appearance-none rounded-md border border-gray-300 px-3 py-2 placeholder-gray-400 shadow-sm focus:border-blue-500 focus:outline-none focus:ring-blue-500 sm:text-sm"
+              className="block w-full appearance-none rounded-md border border-gray-300 px-3 py-2 placeholder-gray-400 shadow-sm focus:border-primary-500 focus:outline-none focus:ring-primary-500 sm:text-sm"
             />
           </div>
         </div>
@@ -121,7 +121,7 @@ const RegisterPage = () => {
               maxLength={18}
               value={cnpj}
               onChange={(e) => setCnpj(e.target.value)}
-              className="block w-full appearance-none rounded-md border border-gray-300 px-3 py-2 placeholder-gray-400 shadow-sm focus:border-blue-500 focus:outline-none focus:ring-blue-500 sm:text-sm"
+              className="block w-full appearance-none rounded-md border border-gray-300 px-3 py-2 placeholder-gray-400 shadow-sm focus:border-primary-500 focus:outline-none focus:ring-primary-500 sm:text-sm"
             />
           </div>
         </div>
@@ -139,7 +139,7 @@ const RegisterPage = () => {
               required
               value={name}
               onChange={(e) => setName(e.target.value)}
-              className="block w-full appearance-none rounded-md border border-gray-300 px-3 py-2 placeholder-gray-400 shadow-sm focus:border-blue-500 focus:outline-none focus:ring-blue-500 sm:text-sm"
+              className="block w-full appearance-none rounded-md border border-gray-300 px-3 py-2 placeholder-gray-400 shadow-sm focus:border-primary-500 focus:outline-none focus:ring-primary-500 sm:text-sm"
             />
           </div>
         </div>
@@ -157,7 +157,7 @@ const RegisterPage = () => {
               required
               value={email}
               onChange={(e) => setEmail(e.target.value)}
-              className="block w-full appearance-none rounded-md border border-gray-300 px-3 py-2 placeholder-gray-400 shadow-sm focus:border-blue-500 focus:outline-none focus:ring-blue-500 sm:text-sm"
+              className="block w-full appearance-none rounded-md border border-gray-300 px-3 py-2 placeholder-gray-400 shadow-sm focus:border-primary-500 focus:outline-none focus:ring-primary-500 sm:text-sm"
             />
           </div>
         </div>
@@ -183,7 +183,7 @@ const RegisterPage = () => {
                 setPassword(e.target.value);
                 setValidationError(null);
               }}
-              className="block w-full appearance-none rounded-md border border-gray-300 px-3 py-2 placeholder-gray-400 shadow-sm focus:border-blue-500 focus:outline-none focus:ring-blue-500 sm:text-sm"
+              className="block w-full appearance-none rounded-md border border-gray-300 px-3 py-2 placeholder-gray-400 shadow-sm focus:border-primary-500 focus:outline-none focus:ring-primary-500 sm:text-sm"
             />
           </div>
         </div>
@@ -206,7 +206,7 @@ const RegisterPage = () => {
                 setPasswordConfirmation(e.target.value);
                 setValidationError(null);
               }}
-              className="block w-full appearance-none rounded-md border border-gray-300 px-3 py-2 placeholder-gray-400 shadow-sm focus:border-blue-500 focus:outline-none focus:ring-blue-500 sm:text-sm"
+              className="block w-full appearance-none rounded-md border border-gray-300 px-3 py-2 placeholder-gray-400 shadow-sm focus:border-primary-500 focus:outline-none focus:ring-primary-500 sm:text-sm"
             />
           </div>
         </div>
@@ -219,15 +219,15 @@ const RegisterPage = () => {
             required
             checked={agreeTerms}
             onChange={(e) => setAgreeTerms(e.target.checked)}
-            className="h-4 w-4 rounded border-gray-300 text-blue-600 focus:ring-blue-500"
+            className="h-4 w-4 rounded border-gray-300 text-primary-600 focus:ring-primary-500"
           />
           <label htmlFor="agree-terms" className="ml-2 block text-sm text-gray-900">
             Eu concordo com os&nbsp;
-            <a href="#" className="font-medium text-blue-600 hover:text-blue-500">
+            <a href="#" className="font-medium text-primary-600 hover:text-primary-500">
               Termos de Serviço
             </a>
             &nbsp;e&nbsp;
-            <a href="#" className="font-medium text-blue-600 hover:text-blue-500">
+            <a href="#" className="font-medium text-primary-600 hover:text-primary-500">
               Política de Privacidade
             </a>
           </label>
@@ -237,7 +237,7 @@ const RegisterPage = () => {
           <button
             type="submit"
             disabled={loading || !agreeTerms}
-            className="group relative flex w-full justify-center rounded-md border border-transparent bg-blue-600 py-2 px-4 text-sm font-medium text-white hover:bg-blue-700 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:ring-offset-2 disabled:bg-blue-300"
+            className="group relative flex w-full justify-center rounded-md border border-transparent bg-primary-600 py-2 px-4 text-sm font-medium text-white hover:bg-primary-700 focus:outline-none focus:ring-2 focus:ring-primary-500 focus:ring-offset-2 disabled:bg-primary-300"
           >
             {loading ? 'Processando...' : 'Criar conta'}
           </button>

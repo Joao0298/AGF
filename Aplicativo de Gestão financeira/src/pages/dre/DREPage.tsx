@@ -267,7 +267,7 @@ export default function DREPage() {
             <input className="mt-1 w-full rounded-md border border-gray-300 px-3 py-2" value={modelDescription} onChange={(event) => setModelDescription(event.target.value)} maxLength={500} />
           </label>
           <div className="flex items-end">
-            <button className="w-full rounded-md bg-blue-600 px-4 py-2 font-medium text-white hover:bg-blue-700 disabled:opacity-50" type="submit" disabled={saving}>Criar modelo</button>
+            <button className="w-full rounded-md bg-primary-600 px-4 py-2 font-medium text-white hover:bg-primary-700 disabled:opacity-50" type="submit" disabled={saving}>Criar modelo</button>
           </div>
         </form>
       </section>
@@ -395,7 +395,7 @@ export default function DREPage() {
                   <div key={item.period} className="grid grid-cols-[4.5rem_1fr_8rem] items-center gap-2 text-xs">
                     <span className="text-gray-500">{item.period}</span>
                     <div className="h-3 overflow-hidden rounded bg-gray-100">
-                      <div className={Number(item.net_result) < 0 ? 'h-full rounded bg-rose-500' : 'h-full rounded bg-blue-600'} style={{ width: width + '%' }} />
+                      <div className={Number(item.net_result) < 0 ? 'h-full rounded bg-rose-500' : 'h-full rounded bg-primary-600'} style={{ width: width + '%' }} />
                     </div>
                     <span className="text-right tabular-nums text-gray-700">{money(item.net_result)}</span>
                   </div>
@@ -451,7 +451,7 @@ export default function DREPage() {
                         {line.is_input && (
                           <button
                             type="button"
-                            className="rounded-md bg-blue-600 px-3 py-1.5 text-xs font-medium text-white hover:bg-blue-700 disabled:opacity-50"
+                            className="rounded-md bg-primary-600 px-3 py-1.5 text-xs font-medium text-white hover:bg-primary-700 disabled:opacity-50"
                             disabled={savingValueId === line.account_id}
                             onClick={() => void handleSaveValue(line.account_id)}
                           >{savingValueId === line.account_id ? 'Salvando...' : 'Salvar'}</button>
@@ -478,7 +478,7 @@ export default function DREPage() {
               <input type="month" className="mt-1 block rounded-md border border-gray-300 px-3 py-2" value={comparisonPeriod} onChange={(event) => setComparisonPeriod(event.target.value)} />
             </label>
             <span className="pb-2 text-sm text-gray-500">Comparada com {period}</span>
-            <button type="button" onClick={() => void handleCompare()} disabled={comparing || !period || !comparisonPeriod || period === comparisonPeriod} className="rounded-md bg-blue-600 px-4 py-2 text-sm font-medium text-white hover:bg-blue-700 disabled:opacity-50">{comparing ? 'Comparando...' : 'Gerar comparativo'}</button>
+            <button type="button" onClick={() => void handleCompare()} disabled={comparing || !period || !comparisonPeriod || period === comparisonPeriod} className="rounded-md bg-primary-600 px-4 py-2 text-sm font-medium text-white hover:bg-primary-700 disabled:opacity-50">{comparing ? 'Comparando...' : 'Gerar comparativo'}</button>
           </div>
           {comparison && (
             <div className="overflow-x-auto">

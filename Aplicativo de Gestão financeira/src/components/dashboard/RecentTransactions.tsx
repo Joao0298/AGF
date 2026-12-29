@@ -61,7 +61,7 @@ const RecentTransactions = () => {
                 {transaction.description}
               </td>
               <td className="table-cell">
-                <span className="inline-flex rounded-full bg-blue-100 px-2 text-xs font-semibold leading-5 text-blue-800">
+                <span className="inline-flex rounded-full bg-primary-100 px-2 text-xs font-semibold leading-5 text-primary-800">
                   {getCategoryLabel(transaction.category)}
                 </span>
               </td>

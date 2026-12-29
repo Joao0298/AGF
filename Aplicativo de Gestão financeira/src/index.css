@@ -1,14 +1,35 @@
+:root {
+  color-scheme: light;
+  --agf-ink: #102A43;
+  --agf-muted: #526579;
+  --agf-canvas: #F4F7FA;
+  --agf-surface: #FFFFFF;
+  --agf-line: #D9E2EC;
+  --agf-primary: #0F766E;
+  --agf-primary-hover: #115E59;
+  --agf-success: #166534;
+  --agf-warning: #92400E;
+  --agf-danger: #B91C1C;
+}
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
 
+html, body, #root {
+  width: 100%;
+  min-width: 0;
+  max-width: 100%;
+  overflow-x: hidden;
+}
+
 @layer base {
   html {
-    font-family: 'Inter', system-ui, sans-serif;
+    font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
   }
 
   body {
-    @apply bg-gray-50;
+    background: var(--agf-canvas);
+    color: var(--agf-ink);
   }
 
   h1, h2, h3, h4, h5, h6 {
@@ -34,11 +55,17 @@
   }
 
   .btn-primary {
-    @apply bg-blue-600 text-white hover:bg-blue-700 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:ring-offset-2;
+    background: var(--agf-primary);
+    color: white;
+    @apply focus:outline-none focus:ring-2 focus:ring-primary-700 focus:ring-offset-2;
+  }
+
+  .btn-primary:hover {
+    background: var(--agf-primary-hover);
   }
 
   .btn-secondary {
-    @apply bg-white border border-gray-300 text-gray-700 hover:bg-gray-50 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:ring-offset-2;
+    @apply bg-white border border-gray-300 text-gray-700 hover:bg-gray-50 focus:outline-none focus:ring-2 focus:ring-primary-600 focus:ring-offset-2;
   }
 
   .btn-danger {
@@ -46,11 +73,13 @@
   }
 
   .card {
-    @apply rounded-lg bg-white p-6 shadow transition-shadow hover:shadow-md;
+    @apply rounded-xl border p-6 shadow-sm transition-shadow hover:shadow-md;
+    border-color: var(--agf-line);
+    background: var(--agf-surface);
   }
 
   .form-input {
-    @apply mt-1 block w-full rounded-md border-gray-300 shadow-sm focus:border-blue-500 focus:ring-blue-500 sm:text-sm;
+    @apply mt-1 block w-full rounded-md border-gray-300 shadow-sm focus:border-primary-600 focus:ring-primary-600 sm:text-sm;
   }
 
   .form-label {
@@ -62,7 +91,9 @@
   }
 
   .metric-card {
-    @apply flex flex-col rounded-lg border border-gray-200 bg-white p-5 shadow transition-all hover:shadow-md;
+    @apply flex flex-col rounded-xl border p-5 shadow-sm transition-all hover:shadow-md;
+    border-color: var(--agf-line);
+    background: var(--agf-surface);
   }
 
   .metric-title {
@@ -90,7 +121,8 @@
   }
 
   .table-header {
-    @apply bg-gray-50;
+    background: var(--agf-canvas);
+    color: var(--agf-ink);
   }
 
   .table-header-cell {

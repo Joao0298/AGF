@@ -17,7 +17,7 @@ const TopBar = ({ onMenuClick }: TopBarProps) => {
     <header className="sticky top-0 z-10 flex h-16 flex-shrink-0 bg-white shadow">
       <button
         type="button"
-        className="border-r border-gray-200 px-4 text-gray-500 focus:outline-none focus:ring-2 focus:ring-inset focus:ring-blue-500 md:hidden"
+        className="border-r border-gray-200 px-4 text-gray-500 focus:outline-none focus:ring-2 focus:ring-inset focus:ring-primary-500 md:hidden"
         onClick={onMenuClick}
       >
         <span className="sr-only">Abrir menu</span>
@@ -33,7 +33,7 @@ const TopBar = ({ onMenuClick }: TopBarProps) => {
               </div>
               <input
                 type="text"
-                className="block w-full rounded-md border border-gray-300 bg-white py-2 pl-10 pr-3 text-sm placeholder-gray-500 focus:border-blue-500 focus:placeholder-gray-400 focus:outline-none focus:ring-1 focus:ring-blue-500"
+                className="block w-full rounded-md border border-gray-300 bg-white py-2 pl-10 pr-3 text-sm placeholder-gray-500 focus:border-primary-500 focus:placeholder-gray-400 focus:outline-none focus:ring-1 focus:ring-primary-500"
                 placeholder="Buscar..."
               />
             </div>
@@ -43,7 +43,7 @@ const TopBar = ({ onMenuClick }: TopBarProps) => {
         <div className="ml-4 flex items-center md:ml-6">
           <button
             type="button"
-            className="rounded-full bg-white p-1 text-gray-400 hover:text-gray-500 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:ring-offset-2"
+            className="rounded-full bg-white p-1 text-gray-400 hover:text-gray-500 focus:outline-none focus:ring-2 focus:ring-primary-500 focus:ring-offset-2"
           >
             <span className="sr-only">Ver notificações</span>
             <BellIcon className="h-6 w-6" aria-hidden="true" />
@@ -51,9 +51,9 @@ const TopBar = ({ onMenuClick }: TopBarProps) => {
 
           <div className="relative ml-3">
             <div className="flex items-center">
-              <div className="flex items-center rounded-full bg-gray-800 text-sm text-white focus:outline-none focus:ring-2 focus:ring-blue-500 focus:ring-offset-2">
+              <div className="flex items-center rounded-full bg-gray-800 text-sm text-white focus:outline-none focus:ring-2 focus:ring-primary-500 focus:ring-offset-2">
                 <span className="sr-only">Abrir menu de usuário</span>
-                <span className="flex h-8 w-8 items-center justify-center rounded-full bg-blue-600">
+                <span className="flex h-8 w-8 items-center justify-center rounded-full bg-primary-600">
                   {user?.name.charAt(0).toUpperCase()}
                 </span>
               </div>

@@ -42,7 +42,7 @@ const Sidebar = ({ open }: SidebarProps) => {
           {open ? (
             <span className="text-xl font-semibold text-gray-900">FinanceApp</span>
           ) : (
-            <span className="text-xl font-semibold text-blue-600">F</span>
+            <span className="text-xl font-semibold text-primary-600">F</span>
           )}
         </Link>
       </div>
@@ -57,13 +57,13 @@ const Sidebar = ({ open }: SidebarProps) => {
                 to={item.href}
                 className={`group flex items-center rounded-md px-2 py-2 text-sm font-medium transition-colors ${
                   isActive
-                    ? 'bg-blue-50 text-blue-600'
+                    ? 'bg-primary-50 text-primary-600'
                     : 'text-gray-600 hover:bg-gray-50 hover:text-gray-900'
                 }`}
               >
                 <item.icon
                   className={`mr-3 h-6 w-6 flex-shrink-0 ${
-                    isActive ? 'text-blue-600' : 'text-gray-400 group-hover:text-gray-500'
+                    isActive ? 'text-primary-600' : 'text-gray-400 group-hover:text-gray-500'
                   }`}
                   aria-hidden="true"
                 />
