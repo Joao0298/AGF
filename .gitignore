@@ -2,6 +2,8 @@
 **/.env
 **/.env.*
 !**/.env.example
+!**/.env.beta
+**/.dev.vars*
 
 # Node.js / frontend
 **/node_modules/
@@ -37,6 +39,9 @@ pnpm-debug.log*
 *.tmp
 *.bak
 *.zip
+**/.wrangler/
+**/.n8n/
+**/local-runtime/
 
 # IDE / operating system
 .DS_Store
