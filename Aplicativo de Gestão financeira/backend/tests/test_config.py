@@ -43,3 +43,27 @@ def test_production_accepts_strong_secret_and_postgresql() -> None:
         access_token_expire_minutes=30,
     )
     assert settings.app_env == "production"
+
+
+def test_demo_account_is_opt_in_by_default() -> None:
+    settings = Settings(_env_file=None)
+    assert settings.enable_demo_account is False
+    assert settings.demo_password.get_secret_value() == ""
+
+
+def test_demo_account_requires_a_local_password_when_enabled() -> None:
+    with pytest.raises(ValidationError, match="DEMO_PASSWORD"):
+        Settings(
+            _env_file=None,
+            app_env="development",
+            enable_demo_account=True,
+            demo_password="",
+        )
+
+    configured = Settings(
+        _env_file=None,
+        app_env="development",
+        enable_demo_account=True,
+        demo_password="LocalOnly-Synthetic-2026!",
+    )
+    assert configured.enable_demo_account is True
