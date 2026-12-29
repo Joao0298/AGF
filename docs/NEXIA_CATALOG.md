@@ -1,8 +1,8 @@
 # NexIA Catalog — AGF Beta Product Sheet
 
-**Product:** AGF — Financial Management Platform  
-**Release channel:** Public static beta preview  
-**Repository:** [Joao0298/AGF](https://github.com/Joao0298/AGF)  
+**Product:** AGF — Financial Management Platform
+**Release channel:** Public static beta preview
+**Repository:** [Joao0298/AGF](https://github.com/Joao0298/AGF)
 **Status:** MVP under evaluation; not approved for production financial processing.
 
 ## Product sheet
