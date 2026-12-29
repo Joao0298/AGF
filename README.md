@@ -33,9 +33,11 @@ Small and growing businesses often spread financial operations across spreadshee
 
 Feature availability and limitations are described in [NEXIA_CATALOG.md](docs/NEXIA_CATALOG.md).
 
-## Product preview
+## Public beta
 
-The Cloudflare beta build uses VITE_PUBLIC_BETA=true and renders a self-contained static page. It makes no API calls and has no sign-up or data-submission form. The authenticated application and API are for local evaluation only until deployment controls and an independent security review are complete.
+**Live preview:** [https://agf-beta.d-felip.workers.dev/](https://agf-beta.d-felip.workers.dev/)
+
+Deployed by the repository owner to Cloudflare Workers (agf-beta). This is a static frontend preview only: it does not connect to the backend or financial APIs, collect submissions, create accounts, or process/store real financial data. The authenticated application and API remain for local synthetic-data evaluation only until deployment controls and an independent security review are complete.
 
 ## Architecture
 

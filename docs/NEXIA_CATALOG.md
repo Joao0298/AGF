@@ -3,7 +3,8 @@
 **Product:** AGF — Financial Management Platform
 **Release channel:** Public static beta preview
 **Repository:** [Joao0298/AGF](https://github.com/Joao0298/AGF)
-**Status:** MVP under evaluation; not approved for production financial processing.
+**Status:** Public static beta is deployed; authenticated MVP remains under evaluation and is not approved for production financial processing.
+**Live beta:** [https://agf-beta.d-felip.workers.dev/](https://agf-beta.d-felip.workers.dev/) (Cloudflare Workers project `agf-beta`).
 
 ## Product sheet
 
@@ -15,7 +16,7 @@
 | Frontend | React, TypeScript, Vite and Tailwind CSS |
 | API | FastAPI, Python and SQLAlchemy |
 | Data model | Company-scoped financial accounts, categories, transactions and DRE models |
-| Public beta | Static information page only; no account creation or data collection |
+| Public beta | [Live static preview](https://agf-beta.d-felip.workers.dev/); no account creation, API connection or data collection |
 | Local evaluation | Authenticated frontend and API with synthetic demo fixtures |
 
 ## Problem and value proposition
@@ -58,6 +59,7 @@ The local MVP is for synthetic test data only. Do not connect a real company dat
 - Backend unit tests and Alembic migration consistency are checked in CI.
 - Dependency audit is included in CI.
 - Public static build is separate from the authenticated application.
+- Owner-deployed Cloudflare Workers preview is live at https://agf-beta.d-felip.workers.dev/; HTTP 200, SPA fallback and security headers verified.
 - No production deployment or financial-data migration is authorized by this catalog.
 
 ## Beta acceptance checklist
@@ -67,7 +69,7 @@ The local MVP is for synthetic test data only. Do not connect a real company dat
 - [x] Static preview is configured to make no API calls.
 - [x] Security headers are defined for the static host.
 - [x] CI and dependency update automation are configured.
-- [ ] Cloudflare build and route smoke test completed by the owner.
+- [x] Owner completed Cloudflare build and browser smoke test; public HTTP, SPA fallback, headers, desktop/mobile layout and GitHub CTA were independently rechecked.
 - [x] Desktop 1440px and mobile 390px screenshots reviewed using synthetic demo records.
 - [x] Key text/surface color pairs measured at 4.5:1 or higher (WCAG AA normal-text threshold); full keyboard/screen-reader review remains pending.
 - [ ] Independent security review completed.
