@@ -63,7 +63,7 @@ const Sidebar = ({ open }: SidebarProps) => {
               >
                 <item.icon
                   className={`mr-3 h-6 w-6 flex-shrink-0 ${
-                    isActive ? 'text-primary-600' : 'text-gray-400 group-hover:text-gray-500'
+                    isActive ? 'text-primary-600' : 'text-gray-600 group-hover:text-gray-600'
                   }`}
                   aria-hidden="true"
                 />
@@ -81,7 +81,7 @@ const Sidebar = ({ open }: SidebarProps) => {
         >
           <div className="flex items-center">
             <div>
-              <UserIcon className="inline-block h-9 w-9 rounded-full text-gray-400" />
+              <UserIcon className="inline-block h-9 w-9 rounded-full text-gray-600" />
             </div>
             {open && (
               <div className="ml-3">
@@ -97,7 +97,7 @@ const Sidebar = ({ open }: SidebarProps) => {
       <div className="border-t border-gray-200 px-4 py-4">
         <button
           onClick={handleLogout}
-          className="flex w-full items-center rounded-md px-2 py-2 text-sm font-medium text-red-600 hover:bg-red-50"
+          className="flex w-full items-center rounded-md px-2 py-2 text-sm font-medium text-danger-700 hover:bg-red-50"
         >
           <ArrowLeftOnRectangleIcon className="mr-3 h-6 w-6" />
           {open && <span>Sair</span>}

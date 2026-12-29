@@ -139,15 +139,15 @@ export default function CashFlowPage() {
     <div className="animate-fade-in space-y-6">
       <header>
         <h1 className="text-2xl font-bold text-gray-900">Fluxo de Caixa</h1>
-        <p className="mt-1 text-sm text-gray-500">Lançamentos reais vinculados à empresa autenticada</p>
+        <p className="mt-1 text-sm text-gray-600">Lançamentos reais vinculados à empresa autenticada</p>
       </header>
 
       {error && <div role="alert" className="rounded-md bg-red-50 p-4 text-sm text-red-800">{error}</div>}
       {notice && <div role="status" className="rounded-md bg-green-50 p-4 text-sm text-green-800">{notice}</div>}
 
       <section className="grid gap-4 sm:grid-cols-3">
-        <div className="metric-card"><p className="metric-title">Receitas pagas</p><p className="metric-value text-green-600">{currency(totalIncome)}</p></div>
-        <div className="metric-card"><p className="metric-title">Despesas pagas</p><p className="metric-value text-red-600">{currency(totalExpense)}</p></div>
+        <div className="metric-card"><p className="metric-title">Receitas pagas</p><p className="metric-value text-success-700">{currency(totalIncome)}</p></div>
+        <div className="metric-card"><p className="metric-title">Despesas pagas</p><p className="metric-value text-danger-700">{currency(totalExpense)}</p></div>
         <div className="metric-card"><p className="metric-title">Saldo líquido realizado</p><p className="metric-value">{currency(totalIncome - totalExpense)}</p></div>
       </section>
 
@@ -199,8 +199,8 @@ export default function CashFlowPage() {
             </select>
             <button disabled={saving} className="btn btn-secondary">Adicionar</button>
           </form>
-          <ul className="divide-y divide-gray-100">{categories.map(item => <li key={item.id} className="flex justify-between py-2 text-sm"><span>{item.name}</span><span className="text-gray-500">{item.category_type === 'income' ? 'Receita' : 'Despesa'}{!item.is_active ? ' · Inativa' : ''}</span></li>)}</ul>
-          {categories.length === 0 && <p className="text-sm text-gray-500">Nenhuma categoria cadastrada.</p>}
+          <ul className="divide-y divide-gray-100">{categories.map(item => <li key={item.id} className="flex justify-between py-2 text-sm"><span>{item.name}</span><span className="text-gray-600">{item.category_type === 'income' ? 'Receita' : 'Despesa'}{!item.is_active ? ' · Inativa' : ''}</span></li>)}</ul>
+          {categories.length === 0 && <p className="text-sm text-gray-600">Nenhuma categoria cadastrada.</p>}
         </section>
 
         <section className="card">
@@ -215,7 +215,7 @@ export default function CashFlowPage() {
             <button disabled={saving} className="btn btn-secondary sm:col-span-2">Adicionar conta</button>
           </form>
           <ul className="divide-y divide-gray-100">{accounts.map(item => <li key={item.id} className="flex justify-between py-2 text-sm"><span>{item.name}{item.bank_name ? ` · ${item.bank_name}` : ''}</span><span className="text-gray-600">{currency(item.opening_balance)}</span></li>)}</ul>
-          {accounts.length === 0 && <p className="text-sm text-gray-500">Nenhuma conta cadastrada.</p>}
+          {accounts.length === 0 && <p className="text-sm text-gray-600">Nenhuma conta cadastrada.</p>}
         </section>
       </div>
 
@@ -223,20 +223,20 @@ export default function CashFlowPage() {
         <div className="mb-4 flex items-center justify-between"><h2 className="text-lg font-semibold">Lançamentos da empresa</h2><button onClick={() => void refresh()} className="btn btn-secondary">Atualizar</button></div>
         <div className="overflow-x-auto">
           <table className="min-w-full divide-y divide-gray-200 text-sm">
-            <thead><tr className="text-left text-gray-500"><th className="px-3 py-2">Data</th><th className="px-3 py-2">Descrição</th><th className="px-3 py-2">Tipo</th><th className="px-3 py-2">Valor</th><th className="px-3 py-2">Status</th><th className="px-3 py-2">Ação</th></tr></thead>
+            <thead><tr className="text-left text-gray-600"><th className="px-3 py-2">Data</th><th className="px-3 py-2">Descrição</th><th className="px-3 py-2">Tipo</th><th className="px-3 py-2">Valor</th><th className="px-3 py-2">Status</th><th className="px-3 py-2">Ação</th></tr></thead>
             <tbody className="divide-y divide-gray-100">
               {transactions.map(item => <tr key={item.id}>
                 <td className="whitespace-nowrap px-3 py-3">{new Date(`${item.transaction_date}T00:00:00`).toLocaleDateString('pt-BR')}</td>
                 <td className="px-3 py-3 font-medium">{item.description}</td>
                 <td className="px-3 py-3">{item.transaction_type === 'income' ? 'Receita' : 'Despesa'}</td>
-                <td className={`whitespace-nowrap px-3 py-3 font-medium ${item.transaction_type === 'income' ? 'text-green-600' : 'text-red-600'}`}>{currency(item.amount)}</td>
+                <td className={`whitespace-nowrap px-3 py-3 font-medium ${item.transaction_type === 'income' ? 'text-success-700' : 'text-danger-700'}`}>{currency(item.amount)}</td>
                 <td className="px-3 py-3">{item.status === 'paid' ? 'Pago/recebido' : item.status === 'pending' ? 'Pendente' : 'Cancelado'}</td>
                 <td className="px-3 py-3">{item.status !== 'cancelled' && <button onClick={() => void handleStatus(item)} className="text-primary-700 underline">{item.status === 'paid' ? 'Marcar pendente' : 'Marcar pago'}</button>}</td>
               </tr>)}
             </tbody>
           </table>
         </div>
-        {transactions.length === 0 && <p className="py-6 text-center text-sm text-gray-500">Ainda não há lançamentos. Cadastre o primeiro acima.</p>}
+        {transactions.length === 0 && <p className="py-6 text-center text-sm text-gray-600">Ainda não há lançamentos. Cadastre o primeiro acima.</p>}
       </section>
     </div>
   );

@@ -37,7 +37,7 @@ const MetricCard = ({ title, value, trend, isCurrency, isPercentage }: MetricCar
             <ArrowDownIcon className="mr-1 h-4 w-4" />
           )}
           <span>{Math.abs(trend).toFixed(1)}%</span>
-          <span className="ml-1 text-gray-500">vs mês anterior</span>
+          <span className="ml-1 text-gray-600">vs mês anterior</span>
         </div>
       )}
     </div>

@@ -250,7 +250,7 @@ export default function DREPage() {
     <div className="animate-fade-in space-y-6">
       <header>
         <h1 className="text-2xl font-bold text-gray-900">Modelos de DRE</h1>
-        <p className="mt-1 text-sm text-gray-500">Crie modelos e organize suas contas em uma estrutura hierárquica por empresa.</p>
+        <p className="mt-1 text-sm text-gray-600">Crie modelos e organize suas contas em uma estrutura hierárquica por empresa.</p>
       </header>
 
       {error && <div role="alert" className="rounded-md bg-red-50 p-4 text-sm text-red-800">{error}</div>}
@@ -276,7 +276,7 @@ export default function DREPage() {
         <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
           <div>
             <h2 className="text-lg font-semibold text-gray-900">Estrutura do modelo</h2>
-            <p className="text-sm text-gray-500">Selecione um modelo para consultar e organizar suas contas.</p>
+            <p className="text-sm text-gray-600">Selecione um modelo para consultar e organizar suas contas.</p>
           </div>
           <select className="rounded-md border border-gray-300 px-3 py-2 text-sm" value={selectedModelId} onChange={(event) => setSelectedModelId(event.target.value)}>
             <option value="">Selecione um modelo</option>
@@ -325,9 +325,9 @@ export default function DREPage() {
             </form>
 
             <div className="overflow-x-auto">
-              {sortedAccounts.length === 0 ? <p className="py-8 text-center text-sm text-gray-500">Este modelo ainda não possui contas.</p> : (
+              {sortedAccounts.length === 0 ? <p className="py-8 text-center text-sm text-gray-600">Este modelo ainda não possui contas.</p> : (
                 <table className="min-w-full divide-y divide-gray-200 text-sm">
-                  <thead><tr className="text-left text-gray-500"><th className="px-3 py-2">Código</th><th className="px-3 py-2">Conta</th><th className="px-3 py-2">Tipo</th><th className="px-3 py-2">Classificação gerencial</th><th className="px-3 py-2">Status</th></tr></thead>
+                  <thead><tr className="text-left text-gray-600"><th className="px-3 py-2">Código</th><th className="px-3 py-2">Conta</th><th className="px-3 py-2">Tipo</th><th className="px-3 py-2">Classificação gerencial</th><th className="px-3 py-2">Status</th></tr></thead>
                   <tbody className="divide-y divide-gray-100">
                     {sortedAccounts.map((account) => {
                       const depth = getDepth(account);
@@ -340,7 +340,7 @@ export default function DREPage() {
                             <select aria-label={"Classificação de " + account.name} className="rounded-md border border-gray-300 px-2 py-1.5 text-xs" value={account.classification} disabled={!account.is_active || savingClassificationId === account.id} onChange={(event) => void handleClassificationChange(account.id, event.target.value as DREClassification)}>
                               {Object.entries(classificationLabel).map(([key, label]) => <option key={key} value={key}>{label}</option>)}
                             </select>
-                          ) : <span className="text-xs text-gray-500">Calculada</span>}
+                          ) : <span className="text-xs text-gray-600">Calculada</span>}
                         </td>
                         <td className="px-3 py-3">{account.is_active ? 'Ativa' : 'Inativa'}</td>
                       </tr>;
@@ -350,7 +350,7 @@ export default function DREPage() {
               )}
             </div>
           </>
-        ) : <p className="py-8 text-center text-sm text-gray-500">Crie ou selecione um modelo para começar a estruturar a DRE.</p>}
+        ) : <p className="py-8 text-center text-sm text-gray-600">Crie ou selecione um modelo para começar a estruturar a DRE.</p>}
       </section>
 
       {selectedModel && indicators && (
@@ -358,7 +358,7 @@ export default function DREPage() {
           <div className="flex flex-wrap items-start justify-between gap-2">
             <div>
               <h2 className="text-lg font-semibold text-gray-900">Indicadores gerenciais</h2>
-              <p className="text-sm text-gray-500">Apuração de {indicators.period} com base nas contas de entrada classificadas.</p>
+              <p className="text-sm text-gray-600">Apuração de {indicators.period} com base nas contas de entrada classificadas.</p>
             </div>
             <span className="rounded-full bg-gray-100 px-3 py-1 text-xs text-gray-600">{indicators.classified_input_count} contas classificadas</span>
           </div>
@@ -374,12 +374,12 @@ export default function DREPage() {
               ['Resultado líquido', indicators.net_result],
             ].map(([label, value]) => (
               <div key={String(label)} className="rounded-lg bg-gray-50 p-4">
-                <p className="text-xs font-medium text-gray-500">{label}</p>
+                <p className="text-xs font-medium text-gray-600">{label}</p>
                 <p className="mt-1 text-xl font-semibold tabular-nums text-gray-900">{money(String(value))}</p>
               </div>
             ))}
             <div className="rounded-lg bg-gray-50 p-4">
-              <p className="text-xs font-medium text-gray-500">Margens bruta / operacional / líquida</p>
+              <p className="text-xs font-medium text-gray-600">Margens bruta / operacional / líquida</p>
               <p className="mt-1 text-xl font-semibold tabular-nums text-gray-900">
                 {[indicators.gross_margin_percent, indicators.operating_margin_percent, indicators.net_margin_percent].map((v) => v === null ? '—' : Number(v).toLocaleString('pt-BR', { maximumFractionDigits: 2 }) + '%').join(' / ')}
               </p>
@@ -393,7 +393,7 @@ export default function DREPage() {
                 const width = Math.max(1, Math.abs(Number(item.net_result)) / max * 100);
                 return (
                   <div key={item.period} className="grid grid-cols-[4.5rem_1fr_8rem] items-center gap-2 text-xs">
-                    <span className="text-gray-500">{item.period}</span>
+                    <span className="text-gray-600">{item.period}</span>
                     <div className="h-3 overflow-hidden rounded bg-gray-100">
                       <div className={Number(item.net_result) < 0 ? 'h-full rounded bg-rose-500' : 'h-full rounded bg-primary-600'} style={{ width: width + '%' }} />
                     </div>
@@ -403,7 +403,7 @@ export default function DREPage() {
               })}
             </div>
           </div>
-          <p className="text-xs text-gray-500">Cálculos: receita líquida = receita bruta − deduções; lucro bruto = receita líquida − custos; resultado operacional = lucro bruto − despesas operacionais; resultado líquido considera também resultado financeiro, outras receitas/despesas e impostos classificados. Margens usam receita líquida como base.</p>
+          <p className="text-xs text-gray-600">Cálculos: receita líquida = receita bruta − deduções; lucro bruto = receita líquida − custos; resultado operacional = lucro bruto − despesas operacionais; resultado líquido considera também resultado financeiro, outras receitas/despesas e impostos classificados. Margens usam receita líquida como base.</p>
         </section>
       )}
 
@@ -412,7 +412,7 @@ export default function DREPage() {
           <div className="flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between">
             <div>
               <h2 className="text-lg font-semibold text-gray-900">Apuração mensal da DRE</h2>
-              <p className="text-sm text-gray-500">Informe os valores nas contas de entrada. Totais e fórmulas são recalculados automaticamente.</p>
+              <p className="text-sm text-gray-600">Informe os valores nas contas de entrada. Totais e fórmulas são recalculados automaticamente.</p>
             </div>
             <div className="flex flex-wrap items-end gap-2">
               <label className="text-sm text-gray-700">Período
@@ -423,11 +423,11 @@ export default function DREPage() {
             </div>
           </div>
           {!calculation ? (
-            <p className="py-6 text-center text-sm text-gray-500">Carregando cálculo do período...</p>
+            <p className="py-6 text-center text-sm text-gray-600">Carregando cálculo do período...</p>
           ) : (
             <div className="overflow-x-auto">
               <table className="min-w-full divide-y divide-gray-200 text-sm">
-                <thead><tr className="text-left text-gray-500"><th className="px-3 py-2">Código</th><th className="px-3 py-2">Conta</th><th className="px-3 py-2">Tipo</th><th className="px-3 py-2">Valor (R$)</th><th className="px-3 py-2">Ação</th></tr></thead>
+                <thead><tr className="text-left text-gray-600"><th className="px-3 py-2">Código</th><th className="px-3 py-2">Conta</th><th className="px-3 py-2">Tipo</th><th className="px-3 py-2">Valor (R$)</th><th className="px-3 py-2">Ação</th></tr></thead>
                 <tbody className="divide-y divide-gray-100">
                   {calculation.lines.map((line) => (
                     <tr key={line.account_id}>
@@ -463,7 +463,7 @@ export default function DREPage() {
               </table>
             </div>
           )}
-          <p className="text-xs text-gray-500">Fórmulas aceitam referências no formato {'{código}'} e operadores +, -, * e / com parênteses. Valores de entrada são armazenados por empresa, conta e mês.</p>
+          <p className="text-xs text-gray-600">Fórmulas aceitam referências no formato {'{código}'} e operadores +, -, * e / com parênteses. Valores de entrada são armazenados por empresa, conta e mês.</p>
         </section>
       )}
 
@@ -471,19 +471,19 @@ export default function DREPage() {
         <section className="card space-y-4">
           <div>
             <h2 className="text-lg font-semibold text-gray-900">Comparativo entre competências</h2>
-            <p className="text-sm text-gray-500">Compare os valores calculados de cada conta e acompanhe a variação nominal e percentual.</p>
+            <p className="text-sm text-gray-600">Compare os valores calculados de cada conta e acompanhe a variação nominal e percentual.</p>
           </div>
           <div className="flex flex-wrap items-end gap-3">
             <label className="text-sm text-gray-700">Competência anterior
               <input type="month" className="mt-1 block rounded-md border border-gray-300 px-3 py-2" value={comparisonPeriod} onChange={(event) => setComparisonPeriod(event.target.value)} />
             </label>
-            <span className="pb-2 text-sm text-gray-500">Comparada com {period}</span>
+            <span className="pb-2 text-sm text-gray-600">Comparada com {period}</span>
             <button type="button" onClick={() => void handleCompare()} disabled={comparing || !period || !comparisonPeriod || period === comparisonPeriod} className="rounded-md bg-primary-600 px-4 py-2 text-sm font-medium text-white hover:bg-primary-700 disabled:opacity-50">{comparing ? 'Comparando...' : 'Gerar comparativo'}</button>
           </div>
           {comparison && (
             <div className="overflow-x-auto">
               <table className="min-w-full divide-y divide-gray-200 text-sm">
-                <thead><tr className="text-left text-gray-500"><th className="px-3 py-2">Código</th><th className="px-3 py-2">Conta</th><th className="px-3 py-2">{comparison.previous_period}</th><th className="px-3 py-2">{comparison.current_period}</th><th className="px-3 py-2">Variação</th><th className="px-3 py-2">Variação %</th></tr></thead>
+                <thead><tr className="text-left text-gray-600"><th className="px-3 py-2">Código</th><th className="px-3 py-2">Conta</th><th className="px-3 py-2">{comparison.previous_period}</th><th className="px-3 py-2">{comparison.current_period}</th><th className="px-3 py-2">Variação</th><th className="px-3 py-2">Variação %</th></tr></thead>
                 <tbody className="divide-y divide-gray-100">
                   {comparison.lines.map((line) => (
                     <tr key={line.account_id}>
@@ -497,13 +497,13 @@ export default function DREPage() {
                   ))}
                 </tbody>
               </table>
-              <p className="mt-3 text-xs text-gray-500">Percentual não é exibido quando a competência anterior tem valor zero. O comparativo exige a mesma estrutura de contas nos dois períodos.</p>
+              <p className="mt-3 text-xs text-gray-600">Percentual não é exibido quando a competência anterior tem valor zero. O comparativo exige a mesma estrutura de contas nos dois períodos.</p>
             </div>
           )}
         </section>
       )}
 
-      <p className="text-xs text-gray-500">Relatórios exibem as linhas configuradas no modelo. A classificação contábil de receita, custos e despesas depende da configuração das contas e fórmulas pelo usuário.</p>
+      <p className="text-xs text-gray-600">Relatórios exibem as linhas configuradas no modelo. A classificação contábil de receita, custos e despesas depende da configuração das contas e fórmulas pelo usuário.</p>
     </div>
   );
 }

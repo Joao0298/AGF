@@ -11,7 +11,7 @@ const NotFoundPage = () => {
               <h1 className="text-4xl font-bold tracking-tight text-gray-900 sm:text-5xl">
                 Página não encontrada
               </h1>
-              <p className="mt-1 text-base text-gray-500">
+              <p className="mt-1 text-base text-gray-600">
                 Verifique o endereço URL e tente novamente.
               </p>
             </div>

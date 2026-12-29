@@ -47,7 +47,7 @@ const AlertManager = () => {
               Icon = CheckCircleIcon;
               bgColor = 'bg-green-50';
               textColor = 'text-green-800';
-              iconColor = 'text-green-400';
+              iconColor = 'text-success-700';
               break;
             case 'info':
               Icon = InformationCircleIcon;
@@ -59,19 +59,19 @@ const AlertManager = () => {
               Icon = ExclamationTriangleIcon;
               bgColor = 'bg-yellow-50';
               textColor = 'text-yellow-800';
-              iconColor = 'text-yellow-500';
+              iconColor = 'text-warning-700';
               break;
             case 'error':
               Icon = XCircleIcon;
               bgColor = 'bg-red-50';
               textColor = 'text-red-800';
-              iconColor = 'text-red-400';
+              iconColor = 'text-danger-700';
               break;
             default:
               Icon = InformationCircleIcon;
               bgColor = 'bg-gray-50';
               textColor = 'text-gray-800';
-              iconColor = 'text-gray-400';
+              iconColor = 'text-gray-600';
           }
 
           return (
@@ -89,7 +89,7 @@ const AlertManager = () => {
                 <div className="ml-4 flex-shrink-0 flex">
                   <button
                     type="button"
-                    className={`bg-transparent rounded-md inline-flex ${textColor} hover:text-gray-500 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-primary-500`}
+                    className={`bg-transparent rounded-md inline-flex ${textColor} hover:text-gray-600 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-primary-500`}
                     onClick={() => handleClose(alert.id)}
                   >
                     <span className="sr-only">Fechar</span>

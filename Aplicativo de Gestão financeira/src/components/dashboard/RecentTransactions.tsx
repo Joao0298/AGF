@@ -33,7 +33,7 @@ const RecentTransactions = () => {
 
   if (recentTransactions.length === 0) {
     return (
-      <div className="py-4 text-center text-gray-500">
+      <div className="py-4 text-center text-gray-600">
         Nenhuma transação recente para exibir.
       </div>
     );
@@ -66,7 +66,7 @@ const RecentTransactions = () => {
                 </span>
               </td>
               <td className={`table-cell font-medium ${
-                transaction.type === 'income' ? 'text-green-600' : 'text-red-600'
+                transaction.type === 'income' ? 'text-success-700' : 'text-danger-700'
               }`}>
                 {transaction.type === 'income' ? '+' : '-'} {formatCurrency(transaction.amount)}
               </td>

@@ -69,6 +69,7 @@ The local MVP is for synthetic test data only. Do not connect a real company dat
 - [x] CI and dependency update automation are configured.
 - [ ] Cloudflare build and route smoke test completed by the owner.
 - [x] Desktop 1440px and mobile 390px screenshots reviewed using synthetic demo records.
+- [x] Key text/surface color pairs measured at 4.5:1 or higher (WCAG AA normal-text threshold); full keyboard/screen-reader review remains pending.
 - [ ] Independent security review completed.
 - [ ] PostgreSQL, database-level RLS, backup/restore and tenant-isolation validation completed.
 - [ ] Authenticated beta security gate approved separately.

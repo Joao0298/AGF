@@ -62,7 +62,7 @@ const LoginPage = () => {
           />
         </div>
 
-        <p className="text-sm text-gray-500">A recupera&ccedil;&atilde;o de senha ainda n&atilde;o est&aacute; dispon&iacute;vel nesta vers&atilde;o.</p>
+        <p className="text-sm text-gray-600">A recupera&ccedil;&atilde;o de senha ainda n&atilde;o est&aacute; dispon&iacute;vel nesta vers&atilde;o.</p>
 
         <button
           type="submit"

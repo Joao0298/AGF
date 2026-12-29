@@ -17,7 +17,7 @@ const TopBar = ({ onMenuClick }: TopBarProps) => {
     <header className="sticky top-0 z-10 flex h-16 flex-shrink-0 bg-white shadow">
       <button
         type="button"
-        className="border-r border-gray-200 px-4 text-gray-500 focus:outline-none focus:ring-2 focus:ring-inset focus:ring-primary-500 md:hidden"
+        className="border-r border-gray-200 px-4 text-gray-600 focus:outline-none focus:ring-2 focus:ring-inset focus:ring-primary-500 md:hidden"
         onClick={onMenuClick}
       >
         <span className="sr-only">Abrir menu</span>
@@ -29,7 +29,7 @@ const TopBar = ({ onMenuClick }: TopBarProps) => {
           <div className="flex w-full md:ml-0">
             <div className="relative w-full max-w-xs">
               <div className="pointer-events-none absolute inset-y-0 left-0 flex items-center pl-3">
-                <MagnifyingGlassIcon className="h-5 w-5 text-gray-400" aria-hidden="true" />
+                <MagnifyingGlassIcon className="h-5 w-5 text-gray-600" aria-hidden="true" />
               </div>
               <input
                 type="text"
@@ -43,7 +43,7 @@ const TopBar = ({ onMenuClick }: TopBarProps) => {
         <div className="ml-4 flex items-center md:ml-6">
           <button
             type="button"
-            className="rounded-full bg-white p-1 text-gray-400 hover:text-gray-500 focus:outline-none focus:ring-2 focus:ring-primary-500 focus:ring-offset-2"
+            className="rounded-full bg-white p-1 text-gray-600 hover:text-gray-600 focus:outline-none focus:ring-2 focus:ring-primary-500 focus:ring-offset-2"
           >
             <span className="sr-only">Ver notificações</span>
             <BellIcon className="h-6 w-6" aria-hidden="true" />
@@ -59,7 +59,7 @@ const TopBar = ({ onMenuClick }: TopBarProps) => {
               </div>
               <div className="ml-3 hidden md:block">
                 <div className="text-sm font-medium text-gray-700">{user?.name}</div>
-                <div className="text-xs text-gray-500">{user?.email}</div>
+                <div className="text-xs text-gray-600">{user?.email}</div>
               </div>
             </div>
           </div>

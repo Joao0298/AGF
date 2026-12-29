@@ -76,20 +76,20 @@ const DashboardPage = () => {
     <div className="animate-fade-in space-y-6">
       <header>
         <h1 className="text-2xl font-bold text-gray-900">Dashboard Financeiro</h1>
-        <p className="mt-1 text-sm text-gray-500">Indicadores calculados a partir dos lançamentos da empresa autenticada</p>
+        <p className="mt-1 text-sm text-gray-600">Indicadores calculados a partir dos lançamentos da empresa autenticada</p>
       </header>
 
       {error && <div role="alert" className="rounded-md bg-red-50 p-4 text-sm text-red-800">{error}</div>}
 
       <section className="grid grid-cols-1 gap-5 sm:grid-cols-3">
-        <div className="metric-card"><p className="metric-title">Receitas realizadas</p><p className="metric-value text-green-600">{money(summary.income)}</p></div>
-        <div className="metric-card"><p className="metric-title">Despesas realizadas</p><p className="metric-value text-red-600">{money(summary.expense)}</p></div>
+        <div className="metric-card"><p className="metric-title">Receitas realizadas</p><p className="metric-value text-success-700">{money(summary.income)}</p></div>
+        <div className="metric-card"><p className="metric-title">Despesas realizadas</p><p className="metric-value text-danger-700">{money(summary.expense)}</p></div>
         <div className="metric-card"><p className="metric-title">Saldo realizado</p><p className="metric-value">{money(summary.balance)}</p></div>
       </section>
 
       <section className="card">
         <h2 className="mb-1 text-lg font-medium text-gray-900">Movimentação realizada — últimos 14 dias</h2>
-        <p className="mb-4 text-sm text-gray-500">Somente lançamentos marcados como pagos/recebidos.</p>
+        <p className="mb-4 text-sm text-gray-600">Somente lançamentos marcados como pagos/recebidos.</p>
         <FinancialChart
           type="bar"
           title="Receitas e despesas realizadas"
@@ -105,16 +105,16 @@ const DashboardPage = () => {
 
       <section className="card">
         <h2 className="mb-4 text-lg font-medium text-gray-900">Lançamentos recentes</h2>
-        {recent.length === 0 ? <p className="py-4 text-center text-sm text-gray-500">Nenhum lançamento cadastrado.</p> : (
+        {recent.length === 0 ? <p className="py-4 text-center text-sm text-gray-600">Nenhum lançamento cadastrado.</p> : (
           <div className="overflow-x-auto">
             <table className="min-w-full divide-y divide-gray-200 text-sm">
-              <thead><tr className="text-left text-gray-500"><th className="px-3 py-2">Data</th><th className="px-3 py-2">Descrição</th><th className="px-3 py-2">Categoria</th><th className="px-3 py-2">Valor</th><th className="px-3 py-2">Status</th></tr></thead>
+              <thead><tr className="text-left text-gray-600"><th className="px-3 py-2">Data</th><th className="px-3 py-2">Descrição</th><th className="px-3 py-2">Categoria</th><th className="px-3 py-2">Valor</th><th className="px-3 py-2">Status</th></tr></thead>
               <tbody className="divide-y divide-gray-100">
                 {recent.map(item => <tr key={item.id}>
                   <td className="whitespace-nowrap px-3 py-3">{new Date(item.transaction_date + 'T00:00:00').toLocaleDateString('pt-BR')}</td>
                   <td className="px-3 py-3 font-medium">{item.description}</td>
                   <td className="px-3 py-3">{item.category_id ? categoryNames.get(item.category_id) || 'Categoria' : '—'}</td>
-                  <td className={`whitespace-nowrap px-3 py-3 font-medium ${item.transaction_type === 'income' ? 'text-green-600' : 'text-red-600'}`}>{item.transaction_type === 'income' ? '+' : '−'} {money(Number(item.amount))}</td>
+                  <td className={`whitespace-nowrap px-3 py-3 font-medium ${item.transaction_type === 'income' ? 'text-success-700' : 'text-danger-700'}`}>{item.transaction_type === 'income' ? '+' : '−'} {money(Number(item.amount))}</td>
                   <td className="px-3 py-3">{item.status === 'paid' ? 'Pago/recebido' : item.status === 'pending' ? 'Pendente' : 'Cancelado'}</td>
                 </tr>)}
               </tbody>
@@ -122,7 +122,7 @@ const DashboardPage = () => {
           </div>
         )}
       </section>
-      <p className="text-xs text-gray-500">Os valores acima representam movimentações financeiras cadastradas. Não substituem uma DRE contábil nem incluem saldos bancários não conciliados.</p>
+      <p className="text-xs text-gray-600">Os valores acima representam movimentações financeiras cadastradas. Não substituem uma DRE contábil nem incluem saldos bancários não conciliados.</p>
     </div>
   );
 };

@@ -29,6 +29,7 @@ Small and growing businesses often spread financial operations across spreadshee
 - **Period comparison:** nominal and percentage variation between monthly periods.
 - **Exports:** DRE spreadsheet export (XLSX) and browser print / save-to-PDF.
 - **Company isolation:** authenticated API derives the tenant from the user record rather than trusting a client-supplied company identifier. The current MVP binds each user to one company; company switching and membership administration are not implemented.
+- **Accessible contrast:** key primary, neutral and semantic text/surface pairs were measured at 4.5:1 or higher; a complete keyboard and screen-reader audit remains pending.
 
 Feature availability and limitations are described in [NEXIA_CATALOG.md](docs/NEXIA_CATALOG.md).
 

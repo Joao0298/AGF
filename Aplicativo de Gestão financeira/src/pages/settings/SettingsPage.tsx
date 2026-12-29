@@ -37,7 +37,7 @@ const SettingsPage = () => {
     <div className="animate-fade-in">
       <div className="mb-6">
         <h1 className="text-2xl font-bold text-gray-900">Configurações</h1>
-        <p className="mt-1 text-sm text-gray-500">
+        <p className="mt-1 text-sm text-gray-600">
           Gerencie suas preferências e informações de conta
         </p>
       </div>
@@ -150,7 +150,7 @@ const SettingsPage = () => {
             <div className="flex items-center justify-between">
               <div>
                 <h3 className="text-sm font-medium text-gray-900">Notificações por Email</h3>
-                <p className="text-sm text-gray-500">Receba atualizações sobre sua conta</p>
+                <p className="text-sm text-gray-600">Receba atualizações sobre sua conta</p>
               </div>
               <button
                 type="button"
@@ -165,7 +165,7 @@ const SettingsPage = () => {
             <div className="flex items-center justify-between">
               <div>
                 <h3 className="text-sm font-medium text-gray-900">Relatórios Semanais</h3>
-                <p className="text-sm text-gray-500">Receba um resumo semanal das suas finanças</p>
+                <p className="text-sm text-gray-600">Receba um resumo semanal das suas finanças</p>
               </div>
               <button
                 type="button"
@@ -180,7 +180,7 @@ const SettingsPage = () => {
             <div className="flex items-center justify-between">
               <div>
                 <h3 className="text-sm font-medium text-gray-900">Modo Escuro</h3>
-                <p className="text-sm text-gray-500">Alterar aparência do sistema</p>
+                <p className="text-sm text-gray-600">Alterar aparência do sistema</p>
               </div>
               <button
                 type="button"
@@ -201,7 +201,7 @@ const SettingsPage = () => {
           <div className="space-y-4">
             <div>
               <h3 className="text-sm font-medium text-gray-900">Exportar Dados</h3>
-              <p className="text-sm text-gray-500 mb-2">
+              <p className="text-sm text-gray-600 mb-2">
                 Faça o download de todos os seus dados em formato CSV
               </p>
               <button className="btn btn-secondary">
@@ -211,7 +211,7 @@ const SettingsPage = () => {
 
             <div>
               <h3 className="text-sm font-medium text-gray-900">Excluir Conta</h3>
-              <p className="text-sm text-gray-500 mb-2">
+              <p className="text-sm text-gray-600 mb-2">
                 Excluir permanentemente sua conta e todos os dados associados
               </p>
               <button className="btn btn-danger">

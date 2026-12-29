@@ -56,7 +56,7 @@ const RegisterPage = () => {
           <div className="flex">
             <div className="flex-shrink-0">
               <svg
-                className="h-5 w-5 text-red-400"
+                className="h-5 w-5 text-danger-700"
                 xmlns="http://www.w3.org/2000/svg"
                 viewBox="0 0 20 20"
                 fill="currentColor"
@@ -166,7 +166,7 @@ const RegisterPage = () => {
           <label htmlFor="password" className="block text-sm font-medium text-gray-700">
             Senha
           </label>
-          <p className="mt-1 text-xs text-gray-500">
+          <p className="mt-1 text-xs text-gray-600">
             Mínimo de 12 caracteres, com letras maiúsculas e minúsculas, número e símbolo.
           </p>
           <div className="mt-1">

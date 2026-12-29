@@ -30,9 +30,14 @@ The Cloudflare beta is built with VITE_PUBLIC_BETA=true. That mode renders a sta
 ## Remaining review gates
 
 - Independent application security review and penetration testing.
+- Full keyboard, focus-order and screen-reader accessibility review.
 - PostgreSQL tenant isolation, grants and backup/restore verification.
 - Review the four PDFs retained only inside the historical ZIP archive for ownership and redistribution rights before reintroducing any of them.
 - Production observability, rate limiting, incident response and account recovery controls.
+
+## Visual accessibility
+
+Key contrast ratios measured against their intended surfaces: primary-600 on white 5.47:1; primary-600 on primary-50 5.25:1; gray-600 on white 7.56:1; gray-600 on gray-100 6.87:1; success-700 on success-50 5.21:1; warning-700 on warning-50 4.84:1; danger-700 on danger-50 5.91:1; white on danger-600 4.83:1. These key pairs meet the 4.5:1 WCAG AA threshold for normal text. This is not a complete page-by-page or assistive-technology audit.
 
 ## Authentication and tenant isolation
 
